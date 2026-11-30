@@ -5,15 +5,16 @@ on:
   push:
     branches:
       - main
-pull_request:
+  pull_request:
     branches:
       - main
 
 jobs:
   build:
+    name: Build Application
     runs-on: ubuntu-latest
 
-steps:
+    steps:
       - name: Checkout code
         uses: actions/checkout@v4
 
@@ -26,13 +27,14 @@ steps:
 
       - name: Build verification
         run: echo "Weather Forecast build successful"
-      test:
-      name: Test Application
+
+  test:
+    name: Test Application
     needs: build
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -59,22 +61,24 @@ steps:
           echo "JavaScript syntax passed"
 
       - name: Application Test
-        run: |
-          echo "Weather Forecast application tests passed"
+        run: echo "Weather Forecast application tests passed"
 
-  # JOB 3: DEPLOY
   deploy:
     name: Deploy to GitHub Pages
     needs: test
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
 
+    permissions:
+      pages: write
+      id-token: write
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - name: Checkout Code
+      - name: Checkout code
         uses: actions/checkout@v4
 
       - name: Configure GitHub Pages

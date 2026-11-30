@@ -27,8 +27,8 @@ jobs:
 
       - name: Build verification
         run: echo "Weather Forecast build successful"
-         test:
-    name: Test Application
+      test:
+      name: Test Application
     needs: build
     runs-on: ubuntu-latest
 

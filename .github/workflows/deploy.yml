@@ -12,7 +12,7 @@ on:
 jobs:
   build:
     name: Build Application
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout code
@@ -31,7 +31,7 @@ jobs:
   test:
     name: Test Application
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout code
@@ -67,7 +67,7 @@ jobs:
     name: Deploy to GitHub Pages
     needs: test
     if: github.event_name != 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     permissions:
       pages: write
